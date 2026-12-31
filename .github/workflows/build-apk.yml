@@ -25,6 +25,10 @@ jobs:
           cp -r assets www/
       - name: Add Android
         run: npx cap add android
+      - name: Force 32-bit + 64-bit
+        run: |
+          sed -i "s/defaultConfig {/defaultConfig {\n        ndk { abiFilters 'armeabi-v7a', 'arm64-v8a' }/" android/app/build.gradle
+          grep -A2 defaultConfig android/app/build.gradle
       - name: Sync game into app
         run: npx cap sync android
       - name: Build APK
